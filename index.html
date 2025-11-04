@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfumería Aura</title>
+  <meta name="description" content="Perfumes selectos para cada estilo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <div class="brand">
+        <span class="logo">🌸</span>
+        <span class="name">Perfumería Aura</span>
+      </div>
+      <nav class="nav">
+        <a href="#coleccion">Colección</a>
+        <a href="#sobre">Sobre nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div class="hero-text">
+        <h1>Tu esencia, tu historia</h1>
+        <p>Fragancias curadas para cada momento. Descubre notas florales, amaderadas y orientales en una colección pensada para ti.</p>
+        <a class="btn" href="#coleccion">Ver colección</a>
+      </div>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1600&auto=format&fit=crop" alt="Botellas de perfume elegantes" />
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="coleccion" class="section">
+      <h2>Colección destacada</h2>
+      <div class="grid">
+        <!-- Producto 1 -->
+        <article class="card">
+          <img src="https://picsum.photos/seed/perfume1/800/600" alt="Perfume 1" loading="lazy">
+          <div class="card-body">
+            <h3>Bruma de Jazmín</h3>
+            <p class="note">Floral · Fresca · Diaria</p>
+            <p class="price">$49.00</p>
+            <button class="btn secondary" data-product="Bruma de Jazmín">Añadir al carrito</button>
+          </div>
+        </article>
+        <!-- Producto 2 -->
+        <article class="card">
+          <img src="https://picsum.photos/seed/perfume2/800/600" alt="Perfume 2" loading="lazy">
+          <div class="card-body">
+            <h3>Ámbar Nocturno</h3>
+            <p class="note">Ámbar · Especiado · Noche</p>
+            <p class="price">$79.00</p>
+            <button class="btn secondary" data-product="Ámbar Nocturno">Añadir al carrito</button>
+          </div>
+        </article>
+        <!-- Producto 3 -->
+        <article class="card">
+          <img src="https://picsum.photos/seed/perfume3/800/600" alt="Perfume 3" loading="lazy">
+          <div class="card-body">
+            <h3>Brisa Marina</h3>
+            <p class="note">Cítrica · Acuática · Verano</p>
+            <p class="price">$59.00</p>
+            <button class="btn secondary" data-product="Brisa Marina">Añadir al carrito</button>
+          </div>
+        </article>
+        <!-- Producto 4 -->
+        <article class="card">
+          <img src="https://picsum.photos/seed/perfume4/800/600" alt="Perfume 4" loading="lazy">
+          <div class="card-body">
+            <h3>Selva Mística</h3>
+            <p class="note">Amaderada · Ahumada · Íntensa</p>
+            <p class="price">$89.00</p>
+            <button class="btn secondary" data-product="Selva Mística">Añadir al carrito</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sobre" class="section two-col">
+      <div>
+        <h2>Sobre nosotros</h2>
+        <p>En Perfumería Aura creemos que una fragancia es una firma personal. Trabajamos con casas perfumistas independientes para traerte aromas únicos y memorables.</p>
+        <ul class="ticks">
+          <li>Envíos a todo el país</li>
+          <li>Devoluciones fáciles en 30 días</li>
+          <li>Atención personalizada</li>
+        </ul>
+      </div>
+      <img class="rounded" src="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?q=80&w=1400&auto=format&fit=crop" alt="Proceso artesanal">
+    </section>
+
+    <section id="contacto" class="section contact">
+      <h2>Contacto</h2>
+      <p>¿Tienes dudas o buscas una recomendación? Escríbenos y te respondemos pronto.</p>
+      <!-- Para que el formulario funcione sin programar, crea una cuenta gratis en Formspree y reemplaza la URL de action -->
+      <form action="https://formspree.io/f/tu-endpoint" method="POST" class="form">
+        <label>Nombre
+          <input type="text" name="nombre" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" required />
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="5" required></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Perfumería Aura · <a href="#contacto">Contáctanos</a></p>
+      <div class="mini-cart" id="miniCart">Carrito (0)</div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Carrito mínimo sin backend (solo visual)
+    const cart = [];
+    const miniCart = document.getElementById("miniCart");
+    document.querySelectorAll("[data-product]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        cart.push(btn.dataset.product);
+        miniCart.textContent = `Carrito (${cart.length})`;
+        btn.textContent = "Añadido ✓";
+        setTimeout(() => (btn.textContent = "Añadir al carrito"), 1200);
+      });
+    });
+  </script>
+</body>
+</html>
